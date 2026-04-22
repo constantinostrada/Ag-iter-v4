@@ -21,6 +21,7 @@ import { ListItemsUseCase } from '@/application/use-cases/ListItemsUseCase';
 import { UpdateItemUseCase } from '@/application/use-cases/UpdateItemUseCase';
 
 import { InMemoryItemRepository } from '@/infrastructure/repositories/InMemoryItemRepository';
+import { InMemoryTransactionRepository } from '@/infrastructure/repositories/InMemoryTransactionRepository';
 
 // ─── Repository singletons ────────────────────────────────────────────────────
 

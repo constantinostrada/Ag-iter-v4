@@ -15,16 +15,19 @@
 
 import { AdvanceItemStatusUseCase } from '@/application/use-cases/AdvanceItemStatusUseCase';
 import { CreateItemUseCase } from '@/application/use-cases/CreateItemUseCase';
+import { CreateTransactionUseCase } from '@/application/use-cases/CreateTransactionUseCase';
 import { DeleteItemUseCase } from '@/application/use-cases/DeleteItemUseCase';
 import { GetItemByIdUseCase } from '@/application/use-cases/GetItemByIdUseCase';
 import { ListItemsUseCase } from '@/application/use-cases/ListItemsUseCase';
 import { UpdateItemUseCase } from '@/application/use-cases/UpdateItemUseCase';
 
 import { InMemoryItemRepository } from '@/infrastructure/repositories/InMemoryItemRepository';
+import { InMemoryTransactionRepository } from '@/infrastructure/repositories/InMemoryTransactionRepository';
 
 // ─── Repository singletons ────────────────────────────────────────────────────
 
 const itemRepository = new InMemoryItemRepository();
+const transactionRepository = new InMemoryTransactionRepository();
 
 // ─── Use-case singletons ──────────────────────────────────────────────────────
 
@@ -34,3 +37,5 @@ export const listItemsUseCase = new ListItemsUseCase(itemRepository);
 export const updateItemUseCase = new UpdateItemUseCase(itemRepository);
 export const advanceItemStatusUseCase = new AdvanceItemStatusUseCase(itemRepository);
 export const deleteItemUseCase = new DeleteItemUseCase(itemRepository);
+
+export const createTransactionUseCase = new CreateTransactionUseCase(transactionRepository);

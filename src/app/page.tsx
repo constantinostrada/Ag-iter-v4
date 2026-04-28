@@ -39,6 +39,11 @@ export default function Home(): JSX.Element {
         }}
       >
         <Card
+          title="Empleados"
+          description="Listado y alta de empleados"
+          href="/empleados"
+        />
+        <Card
           title="REST API"
           description="Items resource available at /api/items"
           href="/api/items"

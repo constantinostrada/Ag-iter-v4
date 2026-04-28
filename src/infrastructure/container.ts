@@ -14,17 +14,21 @@
  */
 
 import { AdvanceItemStatusUseCase } from '@/application/use-cases/AdvanceItemStatusUseCase';
+import { CreateEmployeeUseCase } from '@/application/use-cases/CreateEmployeeUseCase';
 import { CreateItemUseCase } from '@/application/use-cases/CreateItemUseCase';
 import { DeleteItemUseCase } from '@/application/use-cases/DeleteItemUseCase';
 import { GetItemByIdUseCase } from '@/application/use-cases/GetItemByIdUseCase';
+import { ListEmployeesUseCase } from '@/application/use-cases/ListEmployeesUseCase';
 import { ListItemsUseCase } from '@/application/use-cases/ListItemsUseCase';
 import { UpdateItemUseCase } from '@/application/use-cases/UpdateItemUseCase';
 
+import { InMemoryEmployeeRepository } from '@/infrastructure/repositories/InMemoryEmployeeRepository';
 import { InMemoryItemRepository } from '@/infrastructure/repositories/InMemoryItemRepository';
 
 // ─── Repository singletons ────────────────────────────────────────────────────
 
 const itemRepository = new InMemoryItemRepository();
+const employeeRepository = new InMemoryEmployeeRepository();
 
 // ─── Use-case singletons ──────────────────────────────────────────────────────
 
@@ -34,3 +38,6 @@ export const listItemsUseCase = new ListItemsUseCase(itemRepository);
 export const updateItemUseCase = new UpdateItemUseCase(itemRepository);
 export const advanceItemStatusUseCase = new AdvanceItemStatusUseCase(itemRepository);
 export const deleteItemUseCase = new DeleteItemUseCase(itemRepository);
+
+export const createEmployeeUseCase = new CreateEmployeeUseCase(employeeRepository);
+export const listEmployeesUseCase = new ListEmployeesUseCase(employeeRepository);
